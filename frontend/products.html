@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+
+<body>
+
+    <h1>Products</h1>
+    <h2>Add Product</h2>
+
+<form id="productForm">
+
+    <input type="text" id="products_name" placeholder="Product Name" required>
+    <br><br>
+
+    <input type="text" id="brand" placeholder="Brand" required>
+    <br><br>
+
+    <input type="text" id="category" placeholder="Category" required>
+    <br><br>
+
+    <input type="number" id="quantity" placeholder="Quantity" required>
+    <br><br>
+
+    <input type="number" id="buying_price" placeholder="Buying Price" required>
+    <br><br>
+
+    <input type="number" id="selling_price" placeholder="Selling Price" required>
+    <br><br>
+
+    <input type="text" id="supplier" placeholder="Supplier" required>
+    <br><br>
+
+    <input type="text" id="barcode" placeholder="Barcode" required>
+    <br><br>
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+    <button id="viewProducts">View Products</button>
+
+    <div id="products"></div>
+
+    <script>
+        document.getElementById("viewProducts").addEventListener("click", async function () {
+
+            const container = document.getElementById("products");
+
+            try {
+                const response = await fetch("http://localhost:5000/products");
+
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                const products = await response.json();
+
+                container.innerHTML = "";
+
+                products.forEach(product => {
+                    container.innerHTML += `
+                        <div>
+                            <h2>${product.products_name}</h2>
+                            <p>Brand: ${product.brand}</p>
+                            <p>Category: ${product.category}</p>
+                            <p>Quantity: ${product.quantity}</p>
+                            <p>Buying Price: ${product.buying_price}</p>
+                            <p>Selling Price: ${product.selling_price}</p>
+                            <p>Supplier: ${product.supplier}</p>
+                            <p>Barcode: ${product.barcode}</p>
+                            <hr>
+                        </div>
+                    `;
+                });
+
+            } catch (error) {
+                container.innerHTML = `
+                    <p>Failed to load products</p>
+                    <p>${error.message}</p>
+                `;
+
+                console.error(error);
+            }
+        });
+    </script>
+
+</body>
+</html>
